@@ -1,0 +1,28 @@
+{
+ "name": "t_carve",
+ "description": "测试用物件（非家具）",
+ "size": [
+  1,
+  2,
+  1
+ ],
+ "replaces_shell": true,
+ "blocks": [
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "state": "stone"
+  },
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "state": "air"
+  }
+ ]
+}

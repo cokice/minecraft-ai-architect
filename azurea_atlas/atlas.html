@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汐光庄园 · 海岛居住手册</title>
+<style>
+:root{--ink:#143b42;--sea:#196d75;--rust:#b84422;--sky:#d7ebe6;--sheet:#fffcf2;--paper:#faf8ed;--hair:#b6caba;--guide:#466763;--head:"Noto Serif SC","Songti SC","SimSun",serif;--mono:Consolas,"Courier New",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",sans-serif;-webkit-font-smoothing:antialiased}
+button,select{font:inherit;color:inherit;cursor:pointer}
+button{border:0;background:none;padding:0}
+button:hover,.return:hover{color:var(--rust)}
+button:focus-visible,select:focus-visible,.hot:focus-visible{outline:3px solid #ee7b49;outline-offset:3px}
+svg{display:block;width:100%}
+h1,h2,h3,p{margin:0}
+code{font:600 15px var(--mono);white-space:pre;color:var(--sea)}
+h1,h2{font-family:var(--head);font-weight:900}
+p{line-height:1.75;text-wrap:pretty}
+.mast{display:flex;align-items:center;gap:14px}
+.beacon{width:54px;flex:none}
+.mast strong{font:900 27px var(--head);letter-spacing:.15em}
+.mast small,.eyebrow,.folio,.plate-id{font:700 11px/1.4 Georgia,serif;letter-spacing:.17em;text-transform:uppercase;color:var(--sea)}
+.mast small{display:block;margin-top:3px;letter-spacing:.2em;font-size:10px}
+#web{max-width:1520px;margin:auto;padding:0 clamp(18px,3.2vw,54px) 24px}
+.top,.titlerow,.row,footer,.actions,nav,.legend,.machines header,.sidehead{display:flex;align-items:center}
+.top{justify-content:space-between;gap:20px;padding:21px 0 18px}
+.tools{display:flex;gap:14px;align-items:center}
+select{background:var(--sheet);border:1px solid #70918a;padding:9px 12px;border-radius:6px;font-size:14px;max-width:100%}
+nav{overflow:auto;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);justify-content:space-between;scrollbar-width:thin}
+nav button{flex:1 0 auto;font-size:15px;padding:13px 14px 14px;font-weight:700}
+nav .chosen,.actions .chosen{background:var(--ink);color:var(--sheet)}
+nav button:hover:not(.chosen){background:#eee9d8}
+.titlerow{margin:23px 0 21px;gap:20px;flex-wrap:wrap}
+.titlerow h1{font-size:clamp(28px,3vw,40px);letter-spacing:.035em}
+.titlerow p{font-size:15px;color:var(--guide);max-width:700px}
+.titlerow .level{margin-left:auto;font:600 16px var(--mono);color:var(--sea)}
+.grid{display:grid;grid-template-columns:minmax(0,1.83fr) minmax(345px,1fr);gap:clamp(22px,2.4vw,46px);align-items:start}
+.map{background-color:#edf3ea;background-image:linear-gradient(#679c9812 1px,transparent 1px),linear-gradient(90deg,#679c9812 1px,transparent 1px);background-size:25px 25px;border:1px solid #91b6a9;overflow:hidden;position:relative}
+.map svg{height:auto}
+.hot{cursor:pointer}
+.hot:hover circle,.hot:hover rect,.hot:focus-visible circle{fill:var(--rust)}
+.legend{margin-top:13px;gap:11px 19px;font-size:14px;flex-wrap:wrap;color:var(--guide)}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}
+.legend svg{width:18px;height:18px}
+.legend .last{margin-left:auto}
+.photo{display:block;object-fit:cover;width:100%}
+.fig{position:relative}
+.fig .piclabel{position:absolute;font-size:12px;bottom:10px;left:12px;padding:4px 9px;color:white;background:#133e42cc;border-radius:3px;letter-spacing:.07em}
+.home .photo{aspect-ratio:1.82;object-position:50% 32%}
+.sidehead{justify-content:space-between;margin:19px 0 10px}
+.sidehead h2{font-size:25px}
+.homebtn{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;border-top:1px solid var(--hair);padding:12px 0;width:100%;text-align:left}
+.homebtn .range{font:700 14px var(--mono);min-width:5ch;color:var(--rust);letter-spacing:-.03em}
+.homebtn b{font-size:16px}
+.homebtn small{font-size:14px;line-height:1.6;color:var(--guide);margin-left:10px}
+.homebtn i{font:400 20px Georgia;color:var(--sea)}
+.homebtn:last-child{border-bottom:1px solid var(--hair)}
+.directory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.directory button{display:flex;gap:9px;align-items:center;border:1px solid var(--hair);border-radius:5px;padding:9px;font-weight:700;font-size:15px;text-align:left}
+.directory button.chosen{background:#fce4cc;border-color:#dc8857;color:#8c381a}
+.number,.machines header button{display:inline-flex;flex:none;align-items:center;justify-content:center;border-radius:50%;width:33px;height:33px;color:#fff;background:var(--ink);font:700 16px var(--mono)}
+.chosen .number,.large-number{background:var(--rust)}
+.detail{margin-top:21px;border-top:2px solid var(--ink);padding-top:21px}
+.row{gap:11px}
+.row code{margin-left:auto}
+.row h2,.bridgepanel h2{font-size:28px;letter-spacing:.025em}
+.detail .row{flex-wrap:wrap;row-gap:7px}
+.detail p,.bridgepanel p{font-size:16px;margin:13px 0}
+.hint{background:#e4eee0;border-left:3px solid #609481;padding:12px 16px;color:#204f4a}
+.way{margin-top:17px;font-size:15px;color:var(--sea);line-height:1.75}
+.way small{color:var(--rust);display:block;font-size:13px;font-weight:bold;margin-bottom:3px}
+.actions{gap:10px;margin-top:18px;flex-wrap:wrap}
+.actions button,.return,.viewlarger{padding:10px 14px;border:1px solid var(--sea);font-size:14px;font-weight:650;border-radius:4px}
+.actions button:first-child,.return{color:var(--sheet);background:var(--sea)}
+.actions button:first-child:hover,.return:hover{background:var(--ink);color:white}
+.viewlarger{background:transparent;color:var(--sea)}
+#feedback{font-size:14px;margin-top:10px;overflow-wrap:anywhere;color:var(--rust)}
+footer{border-top:1px solid var(--hair);margin-top:24px;justify-content:space-between;gap:12px;padding-top:15px;font-size:13px;color:var(--guide);line-height:1.65}
+footer b{font:600 12px Georgia;letter-spacing:.08em;white-space:nowrap}
+.bridgepanel section{border-top:1px solid var(--hair);padding:18px 0 12px}
+.bridgepanel h2{margin-top:9px}
+.bridgepanel p{color:var(--guide)}
+.bridgepanel h3{font-size:19px}
+.bridgepanel .number{background:var(--sea)}
+.bridgepic{aspect-ratio:2.08;object-position:50% 55%}
+.machines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.machines article{border-top:2px solid var(--ink);padding:20px 0;display:flex;flex-flow:column;align-items:flex-start}
+.machines header{gap:12px}
+.machines h2{font-size:26px}
+.machines small{margin:10px 0 14px;font-size:15px;color:var(--sea)}
+.machines p{font-size:16px;margin:14px 0 0}
+.machines p.hint{margin:14px 0 16px}
+.machines .return{margin-top:auto}
+.machines header button:hover{background:var(--rust)}
+dialog{padding:0;background:var(--paper);border:0;color:var(--ink);width:min(97vw,1500px);max-width:none;max-height:96vh}
+dialog::backdrop{background:#143b42a6}
+dialog .bar{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;background:var(--ink);padding:14px 20px;color:white}
+dialog .bar button{font-weight:700}
+dialog .scroll{overflow:auto;max-height:calc(96vh - 55px)}
+dialog .map{min-width:1000px}
+#book{display:none}
+@media screen and (max-width:1100px){
+ .grid{grid-template-columns:minmax(0,1.65fr) minmax(325px,1fr)}
+ .homebtn small{display:block;margin:2px 0 0}
+ .homebtn{padding:7px 0}
+ .directory button{font-size:14px;padding:7px;gap:6px}
+ .titlerow{gap:8px 16px}
+ .titlerow p{order:3;flex-basis:100%}
+ .row h2{font-size:24px}
+ .machines{gap:18px}
+ .machines h2{font-size:22px}
+}
+@media screen and (max-width:820px){
+ .grid,.machines{grid-template-columns:1fr;gap:20px}
+ .homebtn small{display:inline;margin-left:9px}
+ .home .photo{aspect-ratio:1.88}
+ .top{padding:14px 0;gap:8px}
+ .mast{gap:7px}.beacon{width:41px}.mast strong{font-size:21px}.mast small{font-size:8px}
+ .tools{max-width:48%;gap:0}
+ select{font-size:13px;padding:8px}
+ nav button{padding:11px 12px;font-size:14px}
+ .titlerow{margin:15px 0}
+ .titlerow h1{font-size:26px}
+ .titlerow p{font-size:14px}
+ .titlerow .level{font-size:14px}
+ footer{flex-wrap:wrap}
+ .legend{font-size:12px;gap:7px 12px}
+ .legend .last{margin:0}
+ .actions button,.viewlarger{padding:8px 10px;font-size:13px}
+ .machines article{max-width:520px;margin:0 auto}
+ .chart .hot circle{stroke-width:3}
+ .homebtn{padding:12px 0}.homebtn b{font-size:15px}.homebtn small{font-size:13px}
+ .directory button{padding:8px}.number{width:29px;height:29px;font-size:15px}
+}
+@media screen and (max-width:440px){
+ #web{padding:0 13px 24px}.titlerow h1{font-size:24px}
+ .row h2,.bridgepanel h2{font-size:23px}.bridgepanel h3{font-size:17px}
+ .homebtn{gap:8px}.homebtn small{font-size:12px;margin-left:5px}
+ .legend svg{width:16px;height:16px}
+ .detail .row{gap:7px}.row code{font-size:13px}
+ .detail p,.bridgepanel p{font-size:15px}
+}
+
+@page{size:1414px 1000px;margin:0}
+html.print #web,html.print dialog{display:none}
+html.print #book{display:block}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sheet{width:1414px;height:1000px;padding:34px 48px 23px;background:var(--paper);overflow:hidden;display:flex;flex-direction:column;break-after:page}
+.sheet:last-child{break-after:auto}
+.sheet .heading{display:flex;gap:20px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:17px}
+.heading .mast{margin-right:auto}
+.heading .folio{font-size:15px}
+.heading .folio b{color:var(--rust);font-size:25px}
+.sheet .titlerow{margin:21px 0 19px}
+.sheet .titlerow h1{font-size:38px}
+.sheet .titlerow p{max-width:860px;font-size:18px}
+.sheet .titlerow .level{font-size:21px}
+.sheet .grid{grid-template-columns:822px 1fr;gap:33px;flex:1}
+.sheet .legend{font-size:16px;margin-top:17px;gap:22px}
+.sheet .legend svg{width:23px;height:23px}
+.sheet .legend .last,.sheet .return,.sheet .homebtn i{display:none}
+.sheet .homebtn{padding:10px 0;gap:18px}
+.sheet .homebtn b{font-size:19px}.sheet .homebtn small{font-size:16px}
+.sheet .homebtn .range{font-size:17px}
+.sheet .sidehead h2{font-size:27px}
+.sheet .sidehead{margin:17px 0}
+.sheet .home .photo{height:254px}
+.sheet footer{border-top:1.5px solid var(--ink);font-size:15px;margin-top:auto;padding-top:12px}
+.sheet .desk{display:flex;flex-flow:column;height:710px;justify-content:space-between}
+.entry{border-top:1px solid var(--hair);padding-top:7px}
+.entry h3{font-size:21px}
+.entry .number{width:32px;height:32px;font-size:17px}
+.entry code{font-size:17px}
+.entry p{font-size:16.5px;line-height:1.44;letter-spacing:.005em;margin-top:5px}
+.entry .use{color:var(--sea)}
+.sheet .short .entry p{font-size:18px;line-height:1.58;margin-top:7px}
+.sheet .short .entry h3{font-size:23px}
+.sheet .short .photo{height:203px;object-position:center}
+#sheet4 .short .photo,#sheet5 .short .photo{object-position:50% 0}
+.sheet .actions,.sheet #feedback{display:none}
+.sheet .short .way{font-size:16px;font-weight:700;margin-top:5px}
+.sheet .bridgepanel section{padding:21px 0}
+.sheet .bridgepanel h2{font-size:31px}
+.sheet .bridgepanel h3{font-size:22px}
+.sheet .bridgepanel code,.sheet .bridgepanel p{font-size:18px}
+.sheet .bridgepic{height:422px}
+.sheet .machines{gap:42px}
+.sheet .machines h2{font-size:29px}
+.sheet .machines small{font-size:18px}
+.sheet .machines p{font-size:19px;line-height:1.65}
+.sheet .machines svg{height:350px}
+</style>
+</head>
+<body>
+<div id="web">
+<header class="top"><div id="brand"></div><div class="tools"><select aria-label="快速查找房间或设施" id="find"></select></div></header>
+<nav id="nav" aria-label="切换图纸"></nav>
+<main id="app"></main>
+<footer><span>坐标顺序为 X、Y、Z，Y 取脚部高度。路线按方块净空与可开启的木门推算。外观图为模型渲染。</span><b>AZUREA &nbsp; / &nbsp; MC 26.2</b></footer>
+</div>
+<dialog id="zoom"><div class="bar"><b id="zoomtitle"></b><button id="closezoom">关闭 ×</button></div><div class="scroll" id="zoommap"></div></dialog>
+<div id="book"></div>
+<script>
+'use strict';
+const D=/*ATLAS_DATA*/;
+/*DRAWING*/
+/*EQUIPMENT*/
+const images={isle:'@@isle@@',bridge:'@@coast@@',tower:'@@tower@@',garden:'@@garden@@',crossing:'@@crossing@@'};
+const $=id=>document.getElementById(id);
+const logo='<div class="mast"><svg class="beacon" viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="29" fill="#143b42"/><path fill="#ec8149" d="M22 17 30 10 38 17Z"/><path fill="#fff8e4" d="M24 19H36V26H24ZM25 28H35L39 46H21Z"/><path fill="#dc7048" d="M24 32H36L37 37H23Z"/><path fill="none" stroke="#9fd6be" stroke-width="1.8" d="M10 47q5 -4 10 0t10 0t10 0t10 0M15 51q5 -3 10 0t10 0t10 0"/><path stroke="#ffd985" stroke-width="2" d="M9 19 20 22 10 25M51 19 40 22 50 25M30 6V10"/></svg><div><strong>汐光庄园</strong><small>Azurea · Island Atlas</small></div></div>';
+const sub=['','厨房、起居室与卧室','储物、锻造与信标','酿造、附魔与卧室','看海与地图收藏','钓台、栈道与下界门','泳池、餐亭与菜地','西行前往林地','熔炉、附魔台与信标'];
+function head(pg){
+ const [,title,height,desc]=sheets[pg];
+ return '<div class="titlerow"><h1>'+title+(pg?'':' · 全岛导览')+'</h1><p>'+desc+'</p><div class="level">'+height+'</div></div>'
+}
+function photo(i,alt,cl=''){
+ return '<div class="fig"><img class="photo '+cl+'" src="'+images[i]+'" alt="'+alt+'"><span class="piclabel">'+alt+'</span></div>'
+}
+function home(print){
+ return '<aside class="home">'+photo('isle','岛南望向主楼')+'<div class="sidehead"><h2>岛上去哪里</h2><span class="eyebrow">28 PLACES</span></div>'+sheets.slice(1).map(([short],i)=>{
+   let rr=list(i+1),range=i===7?'附图':i===6?'28　 ':rr[0].code+'–'+rr.at(-1).code;
+   return '<button class="homebtn" data-page="'+(i+1)+'"><span class="range">'+range+'</span><span><b>'+short+'</b><small>'+sub[i+1]+'</small></span><i>↗</i></button>'
+ }).join('')+'</aside>'
+}
+function legend(pg,route=false){
+ let demo=(name,kind)=>furniture({name,kind},A,0,0,0);
+ let ll=pg===0||route?[[star(.5,.5,.027),route?'起点与终点':'庭院起点'],[rect(.07,.15,.86,.7,C.ink,.12),'区域名称'],[rect(0,0,1,1,'#a0c781',.07),'陆地'],[rect(0,0,1,1,'#98ced3',.07),'海面']]:[[rect(.05,.05,.9,.9,'#294b4d'),'墙柱'],[demo('pane','pane'),'窗'],[demo('door','door'),'门'],[group(.17,.07,.31,stairs(0,1,0,2,'north')),'上行方向'],[chest(false),'箱子'],[demo('barrel','full'),'木桶']];
+ return '<div class="legend">'+ll.map(([s,t])=>'<span><svg viewBox="0 0 1 1" aria-hidden="true">'+s+'</svg>'+t+'</span>').join('')+'<button class="viewlarger last" data-zoom>放大查看 ⤢</button></div>'
+}
+function chart(pg,code,route){
+ return '<div><div class="map">'+draw(pg,code,route)+'</div>'+legend(pg,route)+'</div>'
+}
+function bridge(){
+ return '<div class="grid"><div>'+photo('bridge','从海上看栖潮桥与汐光庄园','bridgepic')+'<div class="map">'+spanFig()+'</div><div class="legend">南面立面　·　左西右东　·　高度为脚下 Y 坐标</div></div>'+bridgePanel()+'</div>'
+}
+function roomEntry(r,short){
+ return '<section class="entry"><div class="row"><span class="number">'+r.code+'</span><h3>'+r.title+'</h3><code>'+r.world.join('  ')+'</code></div><p>'+r.body+' <span class="use">'+r.tip+'</span></p>'+(short?'<div class="way">'+r.way+'</div>':'')+'</section>'
+}
+function directory(pg){
+ let short=list(pg).length===3
+ return '<aside class="desk '+(short?'short':'')+'">'+(short?photo(['tower','crossing','garden'][pg-4],['从泳池望向灯塔','从桥上方望向小岛','从西南看四季农园'][pg-4]):'')+list(pg).map(r=>roomEntry(r,short)).join('')+'</aside>'
+}
+const loc='-520  64  329';
+function printBook(){
+ document.documentElement.classList.add('print')
+ if($('book').children.length)return;
+ $('book').innerHTML=sheets.map((a,pg)=>{
+   let content=pg===8?equipment():pg===7?bridge():'<div class="grid">'+chart(pg,'',false)+(pg?directory(pg):home(true))+'</div>';
+   return '<div class="sheet" id="sheet'+pg+'"><div class="heading">'+logo+'<span class="plate-id">岛 屿 生 活 手 册 &nbsp; / &nbsp; DEMO &nbsp; · &nbsp; MC 26.2</span><span class="folio"><b>0'+(pg+1)+'</b> / 09</span></div>'+head(pg)+content+'<footer><span>'+(pg===0?'庭院起点　'+loc+'　 · 　面向北时，左西右东。右侧数字对应分层图里的房间编号。':pg===8?'设备在主楼。熔炉和信标位于一层，附魔台位于二层。':'坐标为室内或设施旁的可站立点，按 X、Y、Z 记录。Y 为脚部高度。')+'</span><b>'+(pg===0||pg>=4&&pg<=7?'外观图为模型渲染　·　':'')+'AZUREA &nbsp; / &nbsp; 0'+(pg+1)+'</b></footer></div>'
+ }).join('')
+}
+let pg=0,code='',route=false;
+const num=r=>'<span class="number">'+r.code+'</span>';
+function walk(r){
+ const lead={
+  '02':'北行上木阶','03':'北行进小屋','04':'北行进小屋','05':'北行进小屋','06':'小屋起居室 → 东侧楼梯向北上行',
+  '07':'北行上木阶','08':'北行到小屋门廊','09':'门廊向东过桥','10':'门廊向东过桥','11':'门廊向东过桥','12':'门廊向东过桥',
+  '13':'过廊桥 → 西门内左转','14':'过廊桥 → 主楼梯向北上二层','15':'过廊桥 → 主楼梯向北上二层','16':'过廊桥 → 主楼梯向北上二层','17':'过廊桥 → 主楼梯向北上二层','18':'过廊桥 → 主楼梯向北上二层',
+  '19':'过廊桥 → 主楼梯向北上二层','20':'过廊桥 → 主楼梯向北上二层 → 塔梯向南上行','21':'过廊桥 → 主楼梯向北上二层 → 塔梯向南上行',
+  '22':'北行进小屋 → 向西','26':'庭院东路 → 上木阶'
+ }[r.code]
+ return (lead?lead+' → ':'')+r.way
+}
+function side(){
+ let r=at(code),dest=r.world.join('  ');
+ return '<aside><div class="directory">'+list(pg).map(k=>'<button data-room="'+k.code+'" class="'+(r===k?'chosen':'')+'" aria-pressed="'+(r===k)+'">'+num(k)+k.title+'</button>').join('')+'</div>'+
+ '<section class="detail" aria-live="polite"><div class="row"><h2>'+r.title+'</h2><code>'+dest+'</code></div><p>'+r.body+'</p><p class="hint">'+r.tip+'</p><div class="way"><small>从庭院出发　·　目标高度 Y '+r.world[1]+'</small>'+walk(r)+'</div>'+
+ '<div class="actions"><button id="route">'+(route?'返回分层图':'看庭院路线')+'</button><button id="copy">复制坐标</button>'+(['11','12','16'].includes(code)?'<button data-page="8">设备图解 ↗</button>':'')+(code==='23'?'<button data-page="7">去栖潮桥 ↗</button>':'')+'</div><div id="feedback" role="status"></div></section></aside>'
+}
+function show(n=0,c='',path=false){
+ const changed=n!==pg
+ pg=n;code=c||list(n)[0]?.code||'';route=path
+ $('nav').innerHTML=sheets.map(([t],i)=>'<button data-page="'+i+'" '+(i===pg?'aria-current="page" class="chosen"':'')+'>'+t+'</button>').join('')
+ $('find').value=code;
+ $('app').innerHTML=head(pg)+(pg===8?equipment():pg===7?bridge():'<div class="grid">'+chart(pg,code,route)+(pg?side():home(false))+'</div>')
+ let sel=$('nav').querySelector('.chosen')
+ $('nav').scrollLeft=sel.offsetLeft-$('nav').offsetLeft-20;
+ if(changed)window.scrollTo(0,0)
+}
+$('brand').innerHTML=logo;
+$('find').innerHTML='<option value="">找房间或设施…</option>'+rooms.map(r=>'<option value="'+r.code+'">'+r.code+'　'+r.title+'</option>').join('');
+$('find').onchange=e=>{let r=at(e.target.value);show(r?.pg||0,r?.code)}
+document.addEventListener('keydown',e=>{let b=e.target.closest('.hot');if(b&&(e.key==='Enter'||e.key===' ')){e.preventDefault();b.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
+document.addEventListener('click',async e=>{
+ let t=e.target.closest('button,.hot');if(!t||t.closest('#book'))return;
+ if(t.id==='closezoom')return $('zoom').close();
+ if(t.hasAttribute('data-zoom')){
+  $('zoomtitle').innerText=route?'庭院路线':sheets[pg][1]
+  $('zoommap').innerHTML='<div class="map">'+draw(pg,code,route)+'</div>';$('zoom').showModal();return
+ }
+ if($('zoom').open)$('zoom').close()
+ if(t.dataset.page!=null)return show(+t.dataset.page)
+ if(t.dataset.room){
+   let r=at(t.dataset.room);show(r.pg,r.code)
+   if(innerWidth<=820&&r.pg<7)$('app').querySelector('.detail').scrollIntoView({block:'nearest'})
+ }
+ if(t.id==='route'){show(pg,code,!route);if(innerWidth<=820)$('app').scrollIntoView({block:'start'})}
+ if(t.id==='copy'||t.dataset.xyz){
+   let xyz=t.dataset.xyz||at(code).world.join(' '),ok=false;
+   try{await navigator.clipboard.writeText(xyz);ok=true}catch{
+     let temp=document.createElement('textarea');temp.value=xyz;document.body.append(temp);temp.select();ok=document.execCommand('copy');temp.remove()
+   }
+   $('feedback').textContent=(ok?'已复制　':'坐标　')+xyz
+ }
+})
+window.onbeforeprint=printBook;window.onafterprint=()=>document.documentElement.classList.remove('print');
+if(location.search.includes('print'))printBook();else show();
+</script>
+</body></html>

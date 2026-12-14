@@ -1,0 +1,37 @@
+name: Test
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      matrix:
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest tests -q
+      - name: Render a starter house and preview it on synthetic terrain
+        run: |
+          python compile.py examples/tiny_hut.json
+          python -m tools.terrain_demo
+          test -s out/terrain_demo/plan/index.html
+      - name: Compile every showcase blueprint and verify the exports
+        run: |
+          for spec in specs/*.json; do
+            python compile.py "$spec" --no-render
+          done
+          python -m showcase.verify_cabin_gpt_deluxe
+          python -m showcase.verify_kaede
+          python -m showcase.verify_tidewatch

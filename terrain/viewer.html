@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · 原址预览</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#173c34;--green:#245e48;--sub:#52675e;--line:#cdd2c6;--clay:#ac4925;--paper:#faf9f1}
+body{margin:0;color:var(--ink);background:var(--paper);font:15px/1.7 "Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 3.4vw;border-bottom:1px solid var(--line);gap:14px}
+header b{letter-spacing:.12em}header svg{vertical-align:middle;margin-right:12px}
+code,small,.mono{font:13px/1.55 Consolas,monospace;letter-spacing:.05em}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(335px,26vw,440px);max-width:1900px;margin:auto}
+article{min-width:0;background:#eff1e9;display:flex;flex-direction:column;justify-content:space-between}
+nav,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 16px;padding:18px}
+button{border:0;border-bottom:2px solid transparent;cursor:pointer;background:transparent;color:var(--sub);font:inherit;font-size:14px;padding:6px 3px}
+button:hover,button[aria-pressed=true]{border-color:var(--clay);color:var(--ink);font-weight:700}
+#frame{position:relative;width:100%;height:clamp(430px,calc(100vh - 235px),1030px);overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none}
+img{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none;position:absolute;inset:0}
+#after{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#line{height:100%;width:2px;background:#98401899;position:absolute;top:0;left:var(--split);pointer-events:none}
+#line span{position:absolute;left:1px;top:54%;transform:translate(-50%,-50%);display:grid;place-items:center;background:var(--clay);color:white;border:2px solid white;border-radius:50%;width:40px;height:40px;font:21px Georgia}
+footer{font-size:14px;color:var(--sub);padding-bottom:26px}
+input{width:min(41%,385px);accent-color:var(--clay);cursor:pointer}
+aside{border-left:1px solid var(--line);padding:clamp(24px,3.1vw,56px)}
+h1{font:700 clamp(42px,4.7vw,74px)/1.18 "STKaiti","KaiTi","SimSun",serif;letter-spacing:.08em;margin:18px 0}
+p{color:var(--sub);margin:12px 0 25px}
+.mono{color:var(--clay);font-weight:bold;letter-spacing:.11em;text-transform:uppercase}
+section{border-top:1px solid var(--line);padding:20px 0}
+h2{font-size:15px;margin:0 0 10px;display:flex;align-items:baseline;justify-content:space-between}
+h2 strong{font:26px Georgia;color:var(--clay)}
+.bar{display:flex;gap:2px;height:7px;margin:14px 0 8px}
+.item{display:flex;align-items:center;justify-content:space-between;font-size:14px;padding:3px 0}
+.item i{display:inline-block;width:8px;height:8px;margin-right:10px}
+.item code{font-size:14px}
+.caption{font-size:12px;color:var(--sub)}
+section:last-child{padding-bottom:0}
+@media(max-width:900px){
+main{display:block}header{font-size:13px;padding:12px 5vw}header small{font-size:11px;letter-spacing:0}
+nav{gap:1px 12px;padding:9px}button{font-size:13px}
+#frame{height:min(80vw,65vh)}aside{border:0;border-top:1px solid var(--line);padding:24px 7vw}
+footer{padding:10px 0 17px;gap:10px}h1{margin:8px 0}#line span{width:32px;height:32px}
+}
+</style>
+<header><b><svg width="32" height="28" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 24h30M1 20h6v-6h6V8h6V2h6v6h6M13 20h12v-6h6"/></svg>原址建筑图册</b><small>MCGEN &nbsp; / &nbsp; JAVA 26.2</small></header>
+<main>
+<article>
+<nav aria-label="视角" id="views"></nav>
+<div id="frame" style="--split:100%">
+<img id="before" alt="原始地形"><img id="after" alt="合并后预览">
+<div id="line"><span>↔</span></div>
+</div>
+<footer><button id="old">原地形</button><input id="range" type="range" value="100" min="0" max="100" aria-label="建成图显示比例"><button id="new">建成后</button><button id="half">对比</button></footer>
+</article>
+<aside>
+<div id="id" class="mono"></div><h1>@@TITLE@@</h1><p id="note"></p>
+<section><h2>改动方块 <strong id="total"></strong></h2><div class="bar" id="bar"></div><div id="metrics"></div></section>
+<section id="walk"><h2>步行距离估算</h2><div class="caption" id="start"></div><div id="paths"></div></section>
+<section class="caption">结构放置原点　<code id="origin"></code><br>按快照模拟，方块外形及颜色为近似值。<br>剖面中橙线标出挖空的方块。</section>
+</aside>
+</main>
+<script>
+const data=@@DATA@@
+const $=id=>document.getElementById(id)
+const frame=$('frame'), slider=$('range')
+function split(v){
+  slider.value=v
+  frame.style.setProperty('--split',slider.value+'%')
+  $('line').hidden=[0,100].includes(+slider.value)
+  for(const [id,n] of [['old',0],['new',100],['half',50]]) $(id).setAttribute('aria-pressed',+slider.value===n)
+}
+function change(i){
+  const [title,before,after]=data.pairs[i]
+  $('before').src=before
+  $('after').src=after
+  frame.style.background=title.includes('剖面')?'#f7f5ec':'#eff1e9'
+  Array.from($('views').children).forEach((b,n)=>b.setAttribute('aria-pressed',n===i))
+}
+data.pairs.forEach(([title],i)=>{
+  let button=document.createElement('button')
+  button.textContent=title
+  button.onclick=()=>change(i)
+  $('views').append(button)
+})
+slider.oninput=()=>split(slider.value)
+function drag(e){
+  const r=frame.getBoundingClientRect()
+  split(Math.round((e.clientX-r.left)*100/r.width))
+}
+frame.onpointerdown=e=>{frame.setPointerCapture(e.pointerId);drag(e)}
+frame.onpointermove=e=>{if(frame.hasPointerCapture(e.pointerId))drag(e)}
+$('old').onclick=()=>split(0)
+$('new').onclick=()=>split(100)
+$('half').onclick=()=>split(50)
+$('id').textContent='01   /   '+data.name
+$('note').textContent=data.note
+$('origin').textContent=data.origin.join('  ')
+$('total').textContent=data.changes.toLocaleString()
+function row(target,name,value,color){
+  const r=document.createElement('div'),label=document.createElement('span'),v=document.createElement('code')
+  r.className='item'
+  if(color){const dot=document.createElement('i');dot.style.background=color;label.append(dot)}
+  label.append(name)
+  v.textContent=value
+  r.append(label,v)
+  $(target).append(r)
+}
+for(const [label,num,color] of [['新增',data.added,'#245e48'],['替换',data.replaced,'#c79b43'],['挖空',data.carved,'#ac4925']]){
+  const part=document.createElement('div')
+  part.style.flex=num;part.style.background=color
+  $('bar').append(part)
+  row('metrics',label,num.toLocaleString(),color)
+}
+$('walk').hidden=!Object.keys(data.routes).length
+if(data.start)$('start').textContent='起点  '+data.start.join('  ')
+for(const [key,value] of Object.entries(data.routes))row('paths',key,value+' 格')
+change(0);split(100)
+</script>
+</html>

@@ -1,0 +1,112 @@
+{
+ "name": "t_states",
+ "description": "测试用物件（非家具）",
+ "size": [
+  4,
+  2,
+  3
+ ],
+ "anchor": [
+  1,
+  0,
+  1
+ ],
+ "blocks": [
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "state": "oak_stairs[facing=south,shape=inner_left]"
+  },
+  {
+   "pos": [
+    1,
+    0,
+    0
+   ],
+   "state": "oak_door[facing=south,half=lower,hinge=right]"
+  },
+  {
+   "pos": [
+    2,
+    0,
+    0
+   ],
+   "state": "chest[facing=north,type=left]"
+  },
+  {
+   "pos": [
+    3,
+    0,
+    0
+   ],
+   "state": "chest[facing=north,type=right]"
+  },
+  {
+   "pos": [
+    0,
+    0,
+    2
+   ],
+   "state": "spruce_trapdoor[facing=west,open=true]"
+  },
+  {
+   "pos": [
+    1,
+    0,
+    2
+   ],
+   "state": "oak_fence"
+  },
+  {
+   "pos": [
+    2,
+    0,
+    2
+   ],
+   "state": "wall_torch[facing=north]"
+  },
+  {
+   "pos": [
+    3,
+    0,
+    2
+   ],
+   "state": "oak_log[axis=x]"
+  },
+  {
+   "pos": [
+    0,
+    1,
+    1
+   ],
+   "state": "oak_sign[rotation=3]"
+  },
+  {
+   "pos": [
+    3,
+    1,
+    2
+   ],
+   "state": "white_bed[facing=west,part=foot]"
+  },
+  {
+   "pos": [
+    2,
+    1,
+    1
+   ],
+   "state": "rail[shape=south_east]"
+  },
+  {
+   "pos": [
+    0,
+    1,
+    2
+   ],
+   "state": "oak_shelf[facing=east,side_chain=left]"
+  }
+ ]
+}

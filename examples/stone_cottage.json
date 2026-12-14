@@ -1,0 +1,127 @@
+{
+ "name": "stone_cottage",
+ "description": "单层石屋：平顶带石砖墙女儿墙，东侧双开门，换材质的窗户。",
+ "mc_version": "26.2",
+ "ground_y": 0,
+ "palette": {
+  "wall": "stone_bricks",
+  "trim": "polished_andesite"
+ },
+ "shell": [
+  {
+   "type": "hollow_box",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    10,
+    5,
+    8
+   ],
+   "block": "$wall",
+   "floor": "$trim",
+   "open": [
+    "top"
+   ],
+   "corners": "$trim"
+  },
+  {"type": "box", "from": [-1, 5, -1], "to": [11, 5, 9], "block": "$wall", "tag": "roof"},
+  {"type": "box", "from": [-1, 6, -1], "to": [11, 6, -1], "block": "stone_brick_wall", "tag": "roof"},
+  {"type": "box", "from": [-1, 6, 0], "to": [-1, 6, 9], "block": "stone_brick_wall", "tag": "roof"},
+  {"type": "box", "from": [11, 6, 0], "to": [11, 6, 9], "block": "stone_brick_wall", "tag": "roof"},
+  {"type": "box", "from": [0, 6, 9], "to": [10, 6, 9], "block": "stone_brick_wall", "tag": "roof"}
+ ],
+ "rooms": [
+  {
+   "id": "hall",
+   "purpose": "living",
+   "from": [
+    1,
+    1,
+    1
+   ],
+   "to": [
+    9,
+    4,
+    7
+   ],
+   "floor": "oak_planks"
+  }
+ ],
+ "openings": [
+  {
+   "type": "door",
+   "pos": [
+    10,
+    1,
+    5
+   ],
+   "facing": "east",
+   "block": "dark_oak_door",
+   "double": true
+  },
+  {
+   "type": "window",
+   "from": [
+    0,
+    2,
+    5
+   ],
+   "to": [
+    0,
+    3,
+    6
+   ]
+  },
+  {
+   "type": "window",
+   "from": [
+    3,
+    2,
+    8
+   ],
+   "to": [
+    7,
+    3,
+    8
+   ],
+   "block": "white_stained_glass_pane"
+  }
+ ],
+ "blocks": [
+  {
+   "pos": [
+    -1,
+    6,
+    -1
+   ],
+   "state": "lantern"
+  },
+  {
+   "pos": [
+    11,
+    6,
+    9
+   ],
+   "state": "lantern"
+  },
+  {
+   "pos": [
+    11,
+    3,
+    3
+   ],
+   "state": "wall_torch[facing=east]"
+  },
+  {
+   "pos": [
+    11,
+    3,
+    6
+   ],
+   "state": "wall_torch[facing=east]"
+  }
+ ]
+}

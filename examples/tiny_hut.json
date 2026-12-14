@@ -1,0 +1,117 @@
+{
+ "name": "tiny_hut",
+ "palette": {
+  "wall": "oak_planks",
+  "log": "oak_log"
+ },
+ "shell": [
+  {
+   "type": "hollow_box",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    6,
+    4,
+    6
+   ],
+   "block": "$wall",
+   "corners": "$log[axis=y]",
+   "floor": "cobblestone"
+  },
+  {"type": "box", "from": [-1, 5, -1], "to": [-1, 5, -1], "block": "spruce_stairs[facing=south,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [0, 5, -1], "to": [6, 5, -1], "block": "spruce_stairs[facing=south]", "tag": "roof"},
+  {"type": "box", "from": [7, 5, -1], "to": [7, 5, -1], "block": "spruce_stairs[facing=south,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [-1, 5, 0], "to": [-1, 5, 6], "block": "spruce_stairs[facing=east]", "tag": "roof"},
+  {"type": "box", "from": [7, 5, 0], "to": [7, 5, 6], "block": "spruce_stairs[facing=west]", "tag": "roof"},
+  {"type": "box", "from": [-1, 5, 7], "to": [-1, 5, 7], "block": "spruce_stairs[facing=north,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [0, 5, 7], "to": [6, 5, 7], "block": "spruce_stairs[facing=north]", "tag": "roof"},
+  {"type": "box", "from": [7, 5, 7], "to": [7, 5, 7], "block": "spruce_stairs[facing=north,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [0, 6, 0], "to": [0, 6, 0], "block": "spruce_stairs[facing=south,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [1, 6, 0], "to": [5, 6, 0], "block": "spruce_stairs[facing=south]", "tag": "roof"},
+  {"type": "box", "from": [6, 6, 0], "to": [6, 6, 0], "block": "spruce_stairs[facing=south,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [0, 6, 1], "to": [0, 6, 5], "block": "spruce_stairs[facing=east]", "tag": "roof"},
+  {"type": "box", "from": [6, 6, 1], "to": [6, 6, 5], "block": "spruce_stairs[facing=west]", "tag": "roof"},
+  {"type": "box", "from": [0, 6, 6], "to": [0, 6, 6], "block": "spruce_stairs[facing=north,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [1, 6, 6], "to": [5, 6, 6], "block": "spruce_stairs[facing=north]", "tag": "roof"},
+  {"type": "box", "from": [6, 6, 6], "to": [6, 6, 6], "block": "spruce_stairs[facing=north,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [1, 7, 1], "to": [1, 7, 1], "block": "spruce_stairs[facing=south,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [2, 7, 1], "to": [4, 7, 1], "block": "spruce_stairs[facing=south]", "tag": "roof"},
+  {"type": "box", "from": [5, 7, 1], "to": [5, 7, 1], "block": "spruce_stairs[facing=south,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [1, 7, 2], "to": [1, 7, 4], "block": "spruce_stairs[facing=east]", "tag": "roof"},
+  {"type": "box", "from": [5, 7, 2], "to": [5, 7, 4], "block": "spruce_stairs[facing=west]", "tag": "roof"},
+  {"type": "box", "from": [1, 7, 5], "to": [1, 7, 5], "block": "spruce_stairs[facing=north,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [2, 7, 5], "to": [4, 7, 5], "block": "spruce_stairs[facing=north]", "tag": "roof"},
+  {"type": "box", "from": [5, 7, 5], "to": [5, 7, 5], "block": "spruce_stairs[facing=north,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [2, 8, 2], "to": [2, 8, 2], "block": "spruce_stairs[facing=south,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [3, 8, 2], "to": [3, 8, 2], "block": "spruce_stairs[facing=south]", "tag": "roof"},
+  {"type": "box", "from": [4, 8, 2], "to": [4, 8, 2], "block": "spruce_stairs[facing=south,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [2, 8, 3], "to": [2, 8, 3], "block": "spruce_stairs[facing=east]", "tag": "roof"},
+  {"type": "box", "from": [4, 8, 3], "to": [4, 8, 3], "block": "spruce_stairs[facing=west]", "tag": "roof"},
+  {"type": "box", "from": [2, 8, 4], "to": [2, 8, 4], "block": "spruce_stairs[facing=north,shape=outer_right]", "tag": "roof"},
+  {"type": "box", "from": [3, 8, 4], "to": [3, 8, 4], "block": "spruce_stairs[facing=north]", "tag": "roof"},
+  {"type": "box", "from": [4, 8, 4], "to": [4, 8, 4], "block": "spruce_stairs[facing=north,shape=outer_left]", "tag": "roof"},
+  {"type": "box", "from": [3, 9, 3], "to": [3, 9, 3], "block": "spruce_slab[type=bottom]", "tag": "roof"}
+ ],
+ "rooms": [
+  {
+   "id": "main",
+   "purpose": "bedroom",
+   "from": [
+    1,
+    1,
+    1
+   ],
+   "to": [
+    5,
+    3,
+    5
+   ]
+  }
+ ],
+ "openings": [
+  {
+   "type": "door",
+   "pos": [
+    3,
+    1,
+    0
+   ],
+   "facing": "north",
+   "block": "oak_door"
+  },
+  {
+   "type": "window",
+   "from": [
+    0,
+    2,
+    2
+   ],
+   "to": [
+    0,
+    2,
+    4
+   ]
+  }
+ ],
+ "blocks": [
+  {
+   "pos": [
+    4,
+    1,
+    4
+   ],
+   "state": "red_bed[facing=south,part=foot]"
+  },
+  {
+   "pos": [
+    3,
+    3,
+    3
+   ],
+   "state": "lantern[hanging=true]"
+  }
+ ]
+}

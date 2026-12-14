@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "mcgen/spec.schema.json",
+  "title": "mcgen 建筑规格",
+  "description": "LLM 输出的建筑规格。语义说明见 docs/spec.md；方块状态是否合法由编译器对照 blocks.json 校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "description": "建筑名，导出文件名（会转为小写 a-z0-9_.-）"},
+    "description": {"type": "string"},
+    "author": {"type": "string"},
+    "mc_version": {"type": "string", "examples": ["26.2"]},
+    "ground_y": {"type": "integer", "default": 0, "description": "与世界地表方块层（如草方块）对齐的 y"},
+    "palette": {"type": "object", "additionalProperties": {"$ref": "#/$defs/state"},
+                "description": "别名 → 方块状态；在任意方块字段中用 \"$别名\" 或 \"$别名[属性=值]\" 引用"},
+    "shell": {"type": "array", "items": {"$ref": "#/$defs/shell"}},
+    "rooms": {"type": "array", "items": {"$ref": "#/$defs/room"}},
+    "openings": {"type": "array", "items": {"$ref": "#/$defs/opening"}},
+    "furniture": {"type": "array", "items": {"$ref": "#/$defs/furniture"}},
+    "blocks": {"type": "array", "items": {"$ref": "#/$defs/block"}}
+  },
+  "$defs": {
+    "vec": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3},
+    "state": {"type": "string", "minLength": 1,
+              "description": "方块状态，如 oak_stairs[facing=east,half=bottom]；可省略 minecraft: 与未写的属性（取默认值）"},
+    "dir": {"enum": ["north", "east", "south", "west"]},
+    "shell": {
+      "type": "object",
+      "required": ["type"],
+      "properties": {"type": {"enum": ["box", "hollow_box", "line"]}},
+      "allOf": [
+        {"if": {"properties": {"type": {"enum": ["box", "line"]}}},
+         "then": {"required": ["from", "to", "block"], "additionalProperties": false,
+                  "properties": {"type": true, "from": {"$ref": "#/$defs/vec"}, "to": {"$ref": "#/$defs/vec"},
+                                 "tag": {"type": "string"}, "block": {"$ref": "#/$defs/state"}}}},
+        {"if": {"properties": {"type": {"const": "hollow_box"}}},
+         "then": {"required": ["from", "to", "block"], "additionalProperties": false,
+                  "properties": {"type": true, "from": {"$ref": "#/$defs/vec"}, "to": {"$ref": "#/$defs/vec"},
+                                 "tag": {"type": "string"}, "block": {"$ref": "#/$defs/state"},
+                                 "floor": {"oneOf": [{"$ref": "#/$defs/state"}, {"const": false}]},
+                                 "ceiling": {"oneOf": [{"$ref": "#/$defs/state"}, {"const": false}]},
+                                 "corners": {"$ref": "#/$defs/state"},
+                                 "open": {"type": "array", "items": {"enum": ["top", "bottom", "north", "south", "east", "west"]}}}}}
+      ]
+    },
+    "room": {
+      "type": "object", "required": ["id", "from", "to"], "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string"},
+        "purpose": {"type": "string", "examples": ["living", "kitchen", "dining", "bedroom", "study", "bathroom", "hallway", "storage", "workshop"]},
+        "from": {"$ref": "#/$defs/vec"}, "to": {"$ref": "#/$defs/vec"},
+        "floor": {"$ref": "#/$defs/state"},
+        "min_light": {"type": "integer", "minimum": 0, "maximum": 15, "default": 1}
+      }
+    },
+    "opening": {
+      "type": "object", "required": ["type"],
+      "properties": {"type": {"enum": ["door", "window", "hole"]}},
+      "allOf": [
+        {"if": {"properties": {"type": {"const": "door"}}},
+         "then": {"required": ["pos", "facing"], "additionalProperties": false,
+                  "properties": {"type": true, "pos": {"$ref": "#/$defs/vec"}, "facing": {"$ref": "#/$defs/dir"},
+                                 "block": {"type": "string", "default": "oak_door"},
+                                 "hinge": {"enum": ["left", "right"], "default": "left"},
+                                 "double": {"type": "boolean", "default": false}}}},
+        {"if": {"properties": {"type": {"enum": ["window", "hole"]}}},
+         "then": {"required": ["from", "to"], "additionalProperties": false,
+                  "properties": {"type": true, "from": {"$ref": "#/$defs/vec"}, "to": {"$ref": "#/$defs/vec"},
+                                 "block": {"$ref": "#/$defs/state"}}}}
+      ]
+    },
+    "furniture": {
+      "type": "object", "required": ["prefab", "pos"], "additionalProperties": false,
+      "properties": {
+        "prefab": {"type": "string", "description": "见 docs/prefabs.md"},
+        "pos": {"$ref": "#/$defs/vec"},
+        "facing": {"$ref": "#/$defs/dir", "default": "north"},
+        "mirror": {"oneOf": [{"type": "boolean"}, {"enum": ["x", "z"]}], "default": false},
+        "align": {"enum": ["corner", "anchor"], "default": "corner"},
+        "replace": {"type": "object", "additionalProperties": {"type": "string"},
+                    "description": "方块名子串替换，如 {\"spruce\": \"oak\", \"red_\": \"blue_\"}"},
+        "room": {"type": "string"}
+      }
+    },
+    "block": {
+      "type": "object", "required": ["pos", "state"], "additionalProperties": false,
+      "properties": {"pos": {"$ref": "#/$defs/vec"}, "to": {"$ref": "#/$defs/vec"},
+                     "state": {"$ref": "#/$defs/state"}, "tag": {"type": "string"}}
+    }
+  }
+}

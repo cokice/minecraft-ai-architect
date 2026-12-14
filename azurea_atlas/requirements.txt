@@ -1,0 +1,3 @@
+# Optional illustrated handbook and photo gallery
+playwright
+PyMuPDF

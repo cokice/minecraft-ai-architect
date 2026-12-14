@@ -1,0 +1,19 @@
+{
+ "name": "t_barrel",
+ "description": "测试用物件（非家具）",
+ "size": [
+  1,
+  1,
+  1
+ ],
+ "blocks": [
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "state": "barrel[facing=up]"
+  }
+ ]
+}

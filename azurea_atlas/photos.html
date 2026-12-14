@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>汐光庄园 · 光影实拍 / AZUREA</title>
+<style>
+:root{color-scheme:dark;--sun:#efbe88;--text:#f4eee2;--sea:#a0b7b5;--line:#34454a;--bg:#0c171b;--family:Georgia,"Songti SC",SimSun,serif}
+*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--bg);font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1920px;width:93%;margin:0 auto;padding:clamp(20px,3.5vh,52px) 0}
+button,a,select{font:inherit;color:inherit;cursor:pointer}button,a{border:0;background:none;padding:0;text-decoration:none}
+button:hover,a:hover{color:var(--sun)}:focus-visible{outline:2px solid var(--sun);outline-offset:4px}
+header,nav,.row,.bar,.links,.meta,.strip,footer,.brand{display:flex;align-items:center}
+header,footer,.bar,.links{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:19px;margin-bottom:clamp(16px,3.2vh,42px)}
+.brand{gap:13px}
+.brand b{letter-spacing:.14em;font:700 24px var(--family)}
+.brand small{font:11px Georgia;letter-spacing:.25em;display:block;color:var(--sun);margin-top:4px}
+svg{display:block;width:21px;height:21px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{color:var(--sun);width:46px;height:46px;stroke-width:1.35}
+nav{gap:26px}nav button,.links a,.links button,.bar button{display:inline-flex;gap:8px;align-items:center;font-size:14px}
+nav button[aria-pressed=true]{color:var(--sun)}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) clamp(250px,20vw,348px);gap:clamp(28px,3.4vw,74px);max-width:calc(119vh + clamp(250px,20vw,348px) + 4vw);margin:auto;align-items:stretch}
+figure{margin:0;position:relative;align-self:center}
+figure button{display:block;width:100%;cursor:zoom-in}
+img{display:block;object-fit:cover;aspect-ratio:16/9;width:100%}
+aside{display:flex;flex-direction:column;min-width:0}
+.counter{font:italic 39px/1 Georgia;color:var(--sun);margin:0}
+.counter small{font:normal 16px Georgia;letter-spacing:.1em;color:var(--sea)}
+.bar button{color:var(--sea);padding:8px 0}
+.bar button:hover{color:var(--sun)}
+figcaption{margin:auto 0;padding:24px 0}
+#category{font:600 12px Georgia,"Microsoft YaHei",sans-serif;letter-spacing:.23em;color:var(--sun)}
+h1,h2{font:600 clamp(29px,2.3vw,44px)/1.4 var(--family);letter-spacing:.05em;margin:.38em 0 .44em}
+p{font-size:clamp(15px,1.1vw,18px);line-height:1.95;color:#ccdad8;margin:0}
+.meta{font:13px Consolas,monospace;letter-spacing:.06em;gap:14px;color:var(--sea);margin:26px 0 0}
+.meta i{height:10px;width:1px;background:var(--line)}
+.links{border-top:1px solid var(--line);padding-top:18px}
+.links a{color:var(--sun);font-size:15px}.links a:hover{color:#fff}
+.row{gap:10px}
+.row button,dialog button,dialog a{display:grid;place-items:center;border:1px solid #536468;border-radius:50%;width:44px;height:44px}
+.row button:hover{border-color:var(--sun)}
+.strip{gap:8px;overflow-x:auto;padding:6px 0 8px;margin-top:clamp(17px,3.2vh,44px);scrollbar-width:thin;scrollbar-color:#394e51 transparent;scroll-snap-type:x proximity}
+.tile{flex:0 0 calc((100% - 80px)/11);scroll-snap-align:start;position:relative;opacity:.64;transition:opacity .24s}
+.tile:hover,.tile[aria-current=true]{opacity:1}
+.tile[aria-current=true]:after{content:"";position:absolute;inset:0;border:2px solid var(--sun)}
+footer{margin-top:16px;color:var(--sea);font:12px/1.8 Georgia,"Microsoft YaHei",sans-serif;letter-spacing:.06em;gap:10px;flex-wrap:wrap}
+footer b{font-weight:normal;letter-spacing:.14em}
+#gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:25px 18px}
+#gallery h2{grid-column:1/-1;font-size:25px;margin:6px 0 0;color:var(--sun)}
+#gallery button{text-align:left}
+#gallery span{display:block;margin-top:9px;font-size:15px}
+#gallery em{font:14px Georgia;color:var(--sun);margin-right:12px}
+[hidden]{display:none!important}
+dialog{background:#05090a;border:0;max-width:none;max-height:none;width:100vw;height:100dvh;padding:0}
+#big{height:100%;object-fit:contain}
+dialog .controls{display:flex;gap:10px;position:absolute;bottom:24px;left:50%;transform:translateX(-50%);background:#081317ca;border-radius:40px;padding:7px}
+dialog #exit{position:absolute;top:16px;right:18px;background:#081317aa}
+@media(max-width:1100px){.tile{flex-basis:calc((100% - 56px)/8)}#gallery{grid-template-columns:repeat(3,1fr)}.viewer{gap:22px;grid-template-columns:minmax(0,1fr) 235px}.row button{width:39px;height:39px}.links{padding-top:12px}.meta{font-size:12px;margin-top:14px}figcaption{padding:17px 0}}
+@media(max-width:860px){.viewer{display:block}aside{padding-top:16px;position:relative}.counter{font-size:26px}.counter small{font-size:14px}.bar{margin-right:6px}.meta{display:none}figcaption{padding:15px 0 18px}.tile{flex-basis:calc((100% - 40px)/6)}h1{font-size:26px;margin:6px 0}p{line-height:1.7}.brand b{font-size:21px}.brand small{font-size:9px}.brand{gap:7px}.brand svg{width:35px;height:35px}nav{gap:15px}header{padding-bottom:13px;margin-bottom:14px}.strip{margin-top:15px}#gallery{grid-template-columns:repeat(2,1fr);gap:16px 12px}}
+@media(max-width:510px){nav button{font-size:13px;gap:5px}nav{gap:11px}.brand b{font-size:18px}.brand small{font-size:8px}.tile{flex-basis:calc((100% - 24px)/4)}.brand svg{width:29px}.bar button{font-size:13px}.links a{font-size:14px}footer{display:block;font-size:11px}footer b{display:block}#gallery span{font-size:13px}}
+@media(max-width:375px){.brand svg{display:none}nav button span{display:none}nav button{padding:6px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<main>
+<header>
+<div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M3 38q5-4 10 0t10 0 10 0 10 0M6 43q4-3 9 0t9 0 9 0 9 0M14 36l4-18h12l4 18M18 16V9h12v7m-15-7 9-6 9 6H15M4 9l9 4-9 3m40-7-9 4 9 3M17 26l13-6M15 33l16-7M24 4V1"/></svg><div><b>汐光庄园</b><small>AZUREA · 26.2</small></div></div>
+<nav><button id="play" aria-label="自动播放" aria-pressed="false"></button><button id="browse" aria-label="照片目录" aria-pressed="false"></button></nav>
+</header>
+<div id="reader">
+<section class="viewer">
+<figure><button id="enlarge" aria-label="放大当前照片"><img id="frame" alt=""></button></figure>
+<aside>
+<div class="bar"><div class="counter"><span id="num"></span><small> / 24</small></div><button id="expand">全屏查看 <svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button></div>
+<figcaption aria-live="polite"><div id="category"></div><h1 id="title"></h1><p id="caption"></p><div class="meta">3840 × 2160 <i></i> PNG <i></i> F2</div></figcaption>
+<div class="links"><a id="original" target="_blank" rel="noopener">打开 4K 原图 <svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><div class="row"><button aria-label="上一张" data-step="-1"></button><button aria-label="下一张" data-step="1"></button></div></div>
+</aside></section>
+<div class="strip" id="strip" aria-label="缩略图"></div>
+</div>
+<section id="gallery" hidden></section>
+<footer><b>MINECRAFT JAVA　 /　 DEMO</b><span>Complementary Reimagined r5.8.1　·　游戏内实拍</span></footer>
+</main>
+<dialog id="light" aria-label="大图浏览"><img id="big" alt=""><button id="exit" aria-label="关闭"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button><div class="controls"><button aria-label="上一张" data-step="-1"></button><a id="open" aria-label="查看原图" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M6 18 18 6M7 6h11v11"/></svg></a><button aria-label="下一张" data-step="1"></button></div></dialog>
+<script>
+const records=/*RECORDS*/;
+const $=id=>document.getElementById(id),count=records.length,number=n=>String(n+1).padStart(2,'0');
+const names=['岛屿与屋顶','栖潮桥与西岸','从庭院到书房','日落之后'];
+const icon=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
+let current=0,autoplay=null;
+for(let b of document.querySelectorAll('[data-step]')){b.innerHTML=icon(b.dataset.step==='1'?'M5 12h14m-7-7 7 7-7 7':'M19 12H5m7-7-7 7 7 7');b.onclick=()=>pick(current+Number(b.dataset.step))}
+function controls(){
+ $('play').innerHTML=icon(autoplay?'M8 5v14m8-14v14':'M6 4 19 12 6 20Z')+'<span>'+(autoplay?'暂停':'播放')+'</span>';
+ $('play').setAttribute('aria-pressed',!!autoplay);
+ $('browse').innerHTML=icon($('gallery').hidden?'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z':'M4 4h16v16H4zM7 12h10m-6-4-4 4 4 4')+'<span>'+($('gallery').hidden?'全部照片':'回到单张')+'</span>';
+ $('browse').setAttribute('aria-pressed',!$('gallery').hidden)
+}
+function show(n){
+ current=(n+count)%count;
+ const [,g,title,info]=records[current],id=number(current);
+ $('num').textContent=id;$('title').textContent=title;$('caption').textContent=info;
+ $('category').textContent='0'+(g+1)+'　/　'+names[g];
+ $('frame').src='preview/'+id+'.jpg';$('frame').alt=title;
+ $('original').href=$('open').href='4K/'+id+'.png';
+ if($('light').open){$('big').src=$('original').href;$('big').alt=title}
+ for(let el of $('strip').children)el.setAttribute('aria-current',Number(el.dataset.i)===current);
+ const el=$('strip').children[current];
+ $('strip').scrollLeft=el.offsetLeft-$('strip').offsetLeft+el.clientWidth/2-$('strip').clientWidth/2
+}
+function halt(){if(autoplay)clearInterval(autoplay);autoplay=null;controls()}
+function pick(n){halt();show(n)}
+function display(grid){$('reader').hidden=grid;$('gallery').hidden=!grid;controls();window.scrollTo(0,0)}
+function enlarge(){halt();$('light').showModal();show(current)}
+for(const [i,[,g,title]] of records.entries()){
+ const thumb='<img src="thumb/'+number(i)+'.jpg" alt="'+title+'">';
+ let t=document.createElement('button');t.innerHTML=thumb;t.dataset.i=i;t.className='tile';t.onclick=()=>pick(i);$('strip').appendChild(t);
+ if(i===0||records[i-1][1]!==g){const h=document.createElement('h2');h.textContent='0'+(g+1)+'　'+names[g];$('gallery').append(h)}
+ let b=document.createElement('button');b.innerHTML=thumb+'<span><em>'+number(i)+'</em>'+title+'</span>';b.onclick=()=>{display(false);pick(i)};$('gallery').append(b)
+}
+$('play').onclick=()=>{if(autoplay){halt();return}if(!$('gallery').hidden)display(false);autoplay=setInterval(()=>show(current+1),4800);controls()}
+$('browse').onclick=()=>{halt();display($('gallery').hidden);show(current)};
+$('expand').onclick=$('enlarge').onclick=enlarge;
+$('exit').onclick=()=>$('light').close();$('light').onclose=()=>$('big').removeAttribute('src')
+document.addEventListener('keydown',e=>{if($('reader').hidden)return;if(e.key==='ArrowLeft')pick(current-1);if(e.key==='ArrowRight')pick(current+1)});
+for(const el of [$('frame'),$('big')]){
+ let x,y;el.ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+ el.ontouchend=e=>{let dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)){if(e.cancelable)e.preventDefault();pick(current-Math.sign(dx))}}
+}
+controls();show(0)
+</script>
+</body></html>

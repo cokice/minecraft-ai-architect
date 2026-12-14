@@ -1,0 +1,19 @@
+{
+ "name": "t_pot",
+ "description": "测试用物件（非家具）",
+ "size": [
+  1,
+  1,
+  1
+ ],
+ "blocks": [
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "state": "potted_flowering_azalea_bush"
+  }
+ ]
+}

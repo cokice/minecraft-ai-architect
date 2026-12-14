@@ -1,0 +1,32 @@
+{
+ "name": "t_lamp",
+ "description": "测试用物件（非家具）",
+ "size": [
+  1,
+  2,
+  1
+ ],
+ "anchor": [
+  0,
+  1,
+  0
+ ],
+ "blocks": [
+  {
+   "pos": [
+    0,
+    1,
+    0
+   ],
+   "state": "iron_chain[axis=y]"
+  },
+  {
+   "pos": [
+    0,
+    0,
+    0
+   ],
+   "state": "lantern[hanging=true]"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+  "id": "26.2",
+  "data_version": 4903,
+  "protocol_version": 776,
+  "pack_version": {
+    "resource_major": 88,
+    "resource_minor": 0,
+    "data_major": 107,
+    "data_minor": 1
+  },
+  "java_version": 25,
+  "datagen_command": "java -DbundlerMainClass=net.minecraft.data.Main -jar server.jar --reports"
+}
